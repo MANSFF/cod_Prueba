@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Manuela Chaverra">
+    <meta name="description" content="Formulario de registro de clientes y pedidos para la Cafetería Manuelita.">
+    <title>Cafetería Manuelita - Registro de Cliente</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f6f1e8;
+            color: #2f241d;
+        }
+        header {
+            background: #5a2d0c;
+            color: white;
+            padding: 22px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        header h1 { margin: 0; font-size: 30px; }
+        header p { margin: 6px 0 0; }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px solid white;
+            padding: 10px 14px;
+            border-radius: 10px;
+        }
+        main {
+            width: min(1100px, 94%);
+            margin: 28px auto;
+        }
+        .intro, form, .resultado {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        fieldset {
+            border: 2px solid #ead8c2;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+        legend {
+            color: #5a2d0c;
+            font-weight: bold;
+            padding: 0 8px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(250px, 1fr));
+            gap: 18px;
+        }
+        label { font-weight: bold; display: block; margin-bottom: 6px; }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bfa98f;
+            border-radius: 10px;
+            font-size: 15px;
+            background: #fffdf9;
+        }
+        input[type="checkbox"], input[type="radio"] {
+            width: auto;
+            margin-right: 8px;
+        }
+        .opciones label {
+            font-weight: normal;
+            display: inline-block;
+            margin: 6px 16px 6px 0;
+        }
+        .error {
+            color: #b00020;
+            font-size: 13px;
+            min-height: 18px;
+            margin-top: 4px;
+            display: block;
+        }
+        .ayuda {
+            font-size: 13px;
+            color: #6b5b4d;
+            margin-top: 4px;
+        }
+        .acciones {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .primario { background: #8b5a2b; color: white; }
+        .secundario { background: #ead8c2; color: #3a2718; }
+        .resultado {
+            border-left: 8px solid #8b5a2b;
+            display: none;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6b5b4d;
+        }
+        @media (max-width: 750px) {
+            header { flex-direction: column; align-items: flex-start; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>Cafetería Manuelita</h1>
+            <p>Registro de clientes y pedidos personalizados</p>
+        </div>
+        <nav>
+            <a href="about.html">Acerca de</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Formulario de registro</h2>
+            <p>Ingrese los datos del cliente y del pedido. Los campos marcados con * son obligatorios.</p>
+        </section>
+
+        <form id="formularioPedido" novalidate>
+            <fieldset>
+                <legend>Datos del cliente</legend>
+                <div class="grid">
+                    <div>
+                        <label for="nombre">Nombre completo *</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: Manuela Chaverra" maxlength="60">
+                        <span class="error" id="errorNombre"></span>
+                    </div>
+
+                    <div>
+                        <label for="cedula">Cédula *</label>
+                        <input type="number" id="cedula" name="cedula" placeholder="Ej: 1020304050">
+                        <span class="error" id="errorCedula"></span>
+                    </div>
+
+                    <div>
+                        <label for="telefono">Teléfono *</label>
+                        <input type="text" id="telefono" name="telefono" placeholder="Ej: 3001234567" maxlength="10">
+                        <span class="error" id="errorTelefono"></span>
+                    </div>
+
+                    <div>
+                        <label for="correo">Correo electrónico *</label>
+                        <input type="email" id="correo" name="correo" placeholder="cliente@correo.com">
+                        <span class="error" id="errorCorreo"></span>
+                    </div>
+
+                    <div>
+                        <label for="login">Usuario *</label>
+                        <input type="text" id="login" name="login" placeholder="Ej: manuela2026">
+                        <span class="error" id="errorLogin"></span>
+                    </div>
+
+                    <div>
+                        <label for="clave">Contraseña *</label>
+                        <input type="password" id="clave" name="clave" placeholder="Mínimo 6 caracteres">
+                        <span class="error" id="errorClave"></span>
+                    </div>
+
+                    <div>
+                        <label for="edad">Edad *</label>
+                        <input type="number" id="edad" name="edad" min="18" max="100" placeholder="Ej: 25">
+                        <span class="error" id="errorEdad"></span>
+                    </div>
+
+                    <div>
+                        <label for="satisfaccion">Nivel de gusto por el café: <span id="valorSatisfaccion">5</span>/10</label>
+                        <input type="range" id="satisfaccion" name="satisfaccion" min="1" max="10" value="5">
+                        <span class="error" id="errorSatisfaccion"></span>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Datos del pedido</legend>
+                <div class="grid">
+                    <div>
+                        <label for="fechaReserva">Fecha de reserva *</label>
+                        <input type="date" id="fechaReserva" name="fechaReserva">
+                        <span class="error" id="errorFecha"></span>
+                    </div>
+
+                    <div>
+                        <label for="horaReserva">Hora de reserva *</label>
+                        <input type="time" id="horaReserva" name="horaReserva">
+                        <span class="error" id="errorHora"></span>
+                    </div>
+
+                    <div>
+                        <label for="sede">Sede *</label>
+                        <select id="sede" name="sede">
+                            <option value="">Seleccione una sede</option>
+                            <option value="centro">Centro</option>
+                            <option value="norte">Norte</option>
+                            <option value="sur">Sur</option>
+                        </select>
+                        <span class="error" id="errorSede"></span>
+                    </div>
+
+                    <div>
+                        <label for="bebida">Bebida favorita *</label>
+                        <input list="listaBebidas" id="bebida" name="bebida" placeholder="Escriba o elija una bebida">
+                        <datalist id="listaBebidas">
+                            <option value="Cappuccino">
+                            <option value="Latte">
+                            <option value="Americano">
+                            <option value="Mocaccino">
+                            <option value="Chocolate caliente">
+                        </datalist>
+                        <span class="error" id="errorBebida"></span>
+                    </div>
+
+                </div>
+
+                <div class="opciones">
+                    <p><strong>Método de pago *</strong></p>
+                    <label><input type="radio" name="metodoPago" value="efectivo">Efectivo</label>
+                    <label><input type="radio" name="metodoPago" value="tarjeta">Tarjeta</label>
+                    <label><input type="radio" name="metodoPago" value="transferencia">Transferencia</label>
+                    <span class="error" id="errorPago"></span>
+                </div>
+
+                <div class="opciones">
+                    <p><strong>Servicios adicionales *</strong></p>
+                    <label><input type="checkbox" name="servicios" value="domicilio">Domicilio</label>
+                    <label><input type="checkbox" name="servicios" value="mesa">Reserva de mesa</label>
+                    <label><input type="checkbox" name="servicios" value="empaque">Empaque regalo</label>
+                    <span class="error" id="errorServicios"></span>
+                </div>
+
+                <div>
+                    <label for="comentarios">Comentarios u observaciones</label>
+                    <textarea id="comentarios" name="comentarios" rows="4" maxlength="200" placeholder="Ej: Sin azúcar, leche deslactosada, entregar antes de las 4 p.m."></textarea>
+                    <span class="error" id="errorComentarios"></span>
+                </div>
+
+                <div class="opciones">
+                    <label><input type="checkbox" id="terminos" name="terminos">Acepto el tratamiento de datos personales *</label>
+                    <span class="error" id="errorTerminos"></span>
+                </div>
+            </fieldset>
+
+            <div class="acciones">
+                <button type="submit" class="primario">Registrar pedido</button>
+                <button type="reset" class="secundario">Limpiar formulario</button>
+            </div>
+        </form>
+
+        <section id="resultado" class="resultado">
+            <h2>Registro exitoso</h2>
+            <p id="mensajeResultado"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Cafetería Manuelita.</p>
+    </footer>
+
+    <script src="validacion_form.js"></script>
+</body>
+</html>

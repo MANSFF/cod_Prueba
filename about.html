@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Nombre del estudiante">
+    <meta name="description" content="Información general del sitio web Cafetería Manuelita.">
+    <meta name="keywords" content="cafetería, pedidos, formulario, desarrollo web, HTML, JavaScript">
+    <title>Acerca de - Cafetería Manuelita</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f6f1e8;
+            color: #2f241d;
+        }
+        header {
+            background: #5a2d0c;
+            color: white;
+            padding: 24px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 { margin: 0; }
+        nav a {
+            color: white;
+            text-decoration: none;
+            border: 1px solid white;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        main {
+            width: min(900px, 94%);
+            margin: 32px auto;
+            background: white;
+            border-radius: 18px;
+            padding: 32px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        }
+        .logo {
+            display: block;
+            width: 160px;
+            margin: 0 auto 20px;
+        }
+        h2 { color: #5a2d0c; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+        th, td {
+            border: 1px solid #ead8c2;
+            padding: 10px;
+            text-align: left;
+        }
+        th { background: #ead8c2; }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6b5b4d;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Acerca de</h1>
+        <nav><a href="index.html">Volver al formulario</a></nav>
+    </header>
+
+    <main>
+        <img src="logo.png" alt="Logo de Cafetería Manuelita" class="logo">
+        <section class="about-section">
+            <h2>Cafetería Manuelita</h2>
+            <p>Cafetería Manuelita es un sitio web diseñado para registrar clientes, pedidos y preferencias de consumo de una cafetería local.</p>
+            <p>La página permite recopilar datos básicos, seleccionar productos, registrar una reserva y validar la información antes de enviarla.</p>
+
+            <table>
+                <tr><th>Dato</th><th>Información</th></tr>
+                <tr><td>Nombre del sitio</td><td>Cafetería Manuelita</td></tr>
+                <tr><td>Versión</td><td>1.0 Académica</td></tr>
+                <tr><td>Año</td><td>2026</td></tr>
+                <tr><td>Tecnologías</td><td>HTML, CSS y JavaScript</td></tr>
+                <tr><td>Objetivo</td><td>Diseñar y validar un formulario web usando diferentes tipos de entrada.</td></tr>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Cafetería Manuelita. Proyecto de Desarrollo Web.</p>
+    </footer>
+</body>
+</html>
